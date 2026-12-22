@@ -58,3 +58,25 @@ body{background-color:#070912;background-image:radial-gradient(ellipse at 13% 14
 .detail-overlay{z-index:999}.detail-modal{background:linear-gradient(145deg,#202542,#0b1824);border:1px solid #8f7affaa}.detail-modal h2{color:#f3f5ff}.detail-modal p{font-size:15px}
 @media(max-width:800px){.hero{min-height:auto}.hero-visual{height:410px;margin-top:35px}.hero h1{font-size:clamp(45px,12vw,68px)}.section{padding-top:80px;padding-bottom:80px}.skill-card{min-height:250px}.tech-dashboard{width:86%}.float-chip{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.dash-bars i{animation:none!important}.button,.skill-card,.project-card{transition:none}}
+
+#particleField{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.72}
+body{background:#070912}
+.hero{min-height:780px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:5vw}
+.hero-copy{position:relative;z-index:2}.hero h1{font-size:clamp(54px,6.7vw,92px)}
+.profile-visual{height:590px;max-width:520px;display:grid;place-items:center;overflow:visible;background:radial-gradient(ellipse at 50% 46%,#6d4dff38,transparent 57%),linear-gradient(145deg,#111a2a88,#0a0d1880);border:1px solid #8e7aff3a}
+.profile-frame{position:relative;width:min(330px,70%);height:430px;border-radius:180px 180px 35px 35px;overflow:visible;display:flex;justify-content:center;align-items:center;background:linear-gradient(150deg,#9d7cff,#42dfd0 50%,#ff7ebc);padding:3px;box-shadow:0 25px 100px #7b62ff44}
+.profile-frame img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;object-position:center 28%;border-radius:178px 178px 32px 32px}
+.profile-fallback{display:none;position:absolute;inset:3px;z-index:2;border-radius:178px 178px 32px 32px;background:linear-gradient(135deg,#202442,#0c1724);color:#a9f7ed;font-size:85px;font-weight:800;align-items:center;justify-content:center}
+.profile-ring{position:absolute;inset:-25px;border:1px solid #9e8aff88;border-radius:50%;z-index:1;animation:ringSpin 18s linear infinite}.ring-b{inset:-48px;border-color:#5ee7d955;border-style:dashed;animation-direction:reverse;animation-duration:28s}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+.profile-caption{position:absolute;z-index:4;bottom:20px;left:50%;transform:translateX(-50%);width:85%;padding:13px 16px;border:1px solid #ffffff33;border-radius:12px;background:#090d19ef;color:white;text-align:center;font:700 11px 'DM Mono';letter-spacing:2px;box-shadow:0 12px 35px #0008}
+.profile-caption small{display:block;margin-top:5px;color:#83e7dc;font-size:8px;letter-spacing:1.2px}
+.floating-label{position:absolute;z-index:5;padding:12px 16px;border:1px solid #a48aff66;border-radius:12px;background:#11172bef;color:#e7eaff;font:11px 'DM Mono';box-shadow:0 12px 30px #0008;animation:floatTag 4s ease-in-out infinite}
+.label-top{top:17%;right:-4%}.label-bottom{bottom:17%;left:-5%;animation-delay:-2s}
+@keyframes floatTag{50%{transform:translateY(-12px)}}
+.hero-visual .orbit,.hero-visual .core-card,.hero-visual .tech-dashboard,.hero-visual .chip-one,.hero-visual .chip-two,.hero-visual .chip-three{display:none}
+.hero-meta a{color:#7ce8df;text-decoration:underline;text-underline-offset:4px}
+.ticker{overflow:hidden}.ticker div{width:max-content;animation:tickerRun 28s linear infinite}@keyframes tickerRun{to{transform:translateX(-35%)}}
+.interactive-card{cursor:pointer}.interactive-card:focus-visible{outline:2px solid #5ee7df;outline-offset:4px}
+@media(max-width:850px){.hero{display:flex;flex-direction:column;align-items:stretch;gap:30px}.profile-visual{width:100%;height:500px;margin:0 auto}.profile-frame{height:360px;width:270px}.label-top{right:2%}.label-bottom{left:2%}}
+@media(prefers-reduced-motion:reduce){.profile-ring,.floating-label,.ticker div{animation:none!important}}
