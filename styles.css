@@ -80,3 +80,15 @@ body{background:#070912}
 .interactive-card{cursor:pointer}.interactive-card:focus-visible{outline:2px solid #5ee7df;outline-offset:4px}
 @media(max-width:850px){.hero{display:flex;flex-direction:column;align-items:stretch;gap:30px}.profile-visual{width:100%;height:500px;margin:0 auto}.profile-frame{height:360px;width:270px}.label-top{right:2%}.label-bottom{left:2%}}
 @media(prefers-reduced-motion:reduce){.profile-ring,.floating-label,.ticker div{animation:none!important}}
+
+/* FIX: keep animated canvas visible above the body background */
+body{position:relative;isolation:isolate}
+#particleField{position:fixed!important;inset:0!important;z-index:0!important;display:block!important;pointer-events:none!important;opacity:.85!important}
+body>.ambient{z-index:0!important;pointer-events:none}
+body>header,body>main,body>footer{position:relative;z-index:1}
+.profile-visual{position:relative;isolation:isolate}
+.profile-visual:before{z-index:0}
+.profile-frame{z-index:2}
+.profile-frame img{display:block}
+.profile-frame.photo-missing img{display:none}
+.profile-frame.photo-missing .profile-fallback{display:flex}
