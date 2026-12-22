@@ -1,4 +1,4 @@
-document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('year').textContent=new Date().getFullYear();
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>nav.classList.toggle('open'));
 nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>nav.classList.remove('open')));
@@ -7,3 +7,7 @@ function openDetails(card){title.textContent=card.dataset.title||'Explore this a
 function closeDetails(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');}
 document.querySelectorAll('.interactive-card').forEach(card=>{card.addEventListener('click',()=>openDetails(card));card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openDetails(card);}});});
 close.addEventListener('click',closeDetails);overlay.addEventListener('click',event=>{if(event.target===overlay)closeDetails();});document.addEventListener('keydown',event=>{if(event.key==='Escape')closeDetails();});document.getElementById('detailContact').addEventListener('click',closeDetails);
+const canvas=document.getElementById('particleField'),ctx=canvas.getContext('2d');let w=0,h=0,points=[],raf=0;
+function resize(){const dpr=Math.min(window.devicePixelRatio||1,2);w=window.innerWidth;h=window.innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);const count=Math.min(95,Math.floor(w*h/14500));points=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.32,vy:(Math.random()-.5)*.32,r:Math.random()*1.8+.5,hue:Math.random()<.5?175:260}));}
+function draw(){ctx.clearRect(0,0,w,h);for(let i=0;i<points.length;i++){const p=points[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.hue===175?'rgba(83,231,216,.8)':'rgba(163,132,255,.8)';ctx.fill();for(let k=i+1;k<points.length;k++){const q=points[k],dist=Math.hypot(p.x-q.x,p.y-q.y);if(dist<125){ctx.strokeStyle='rgba(133,139,255,'+((1-dist/125)*.18)+')';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}}raf=requestAnimationFrame(draw);}
+if(canvas&&canvas.getContext){resize();draw();window.addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else draw();});}
