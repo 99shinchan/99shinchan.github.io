@@ -92,3 +92,22 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 .profile-frame img{display:block}
 .profile-frame.photo-missing img{display:none}
 .profile-frame.photo-missing .profile-fallback{display:flex}
+
+/* FINAL VISIBILITY + DESKTOP SCALE FIX */
+body{isolation:isolate;position:relative}
+#particleField{position:fixed!important;inset:0!important;z-index:1!important;display:block!important;pointer-events:none!important;opacity:.68!important}
+body>.ambient{z-index:0!important}
+body>.topbar,body>main,body>footer{position:relative;z-index:2}
+.section,.topbar,footer{max-width:1480px!important}
+.section{padding-left:clamp(28px,5vw,84px)!important;padding-right:clamp(28px,5vw,84px)!important}
+.hero{min-height:min(850px,92vh)!important;grid-template-columns:1.05fr .95fr!important;gap:clamp(30px,5vw,90px)!important}
+.hero h1{font-size:clamp(58px,6.4vw,96px)!important}
+.hero-visual.profile-visual{height:560px!important;min-width:0}
+.profile-frame{width:min(370px,70%)!important;height:460px!important}
+.profile-frame.photo-missing{background:linear-gradient(145deg,#8b5cf6,#16c7c2 52%,#ff6ab7)!important}
+.profile-frame.photo-missing:after{content:"SV";position:absolute;z-index:3;inset:4px;border-radius:176px 176px 30px 30px;background:radial-gradient(circle at 50% 28%,#35436b,#11172c 66%);display:grid;place-items:center;color:#fff;font-size:110px;font-weight:800;letter-spacing:-10px;text-shadow:0 0 38px #7d72ff}
+.profile-caption{z-index:5}.profile-ring{z-index:4}
+.skill-card,.project-card{backdrop-filter:blur(12px);background:linear-gradient(145deg,#151d2cdd,#0d1320ee)}
+.skill-card:hover,.project-card:hover{box-shadow:0 18px 55px #6d59ff20}
+@media(max-width:850px){.hero{grid-template-columns:1fr!important;min-height:auto!important}.hero-visual.profile-visual{height:500px!important}.profile-frame{height:390px!important;width:280px!important}}
+@media(prefers-reduced-motion:reduce){#particleField{display:none!important}}
